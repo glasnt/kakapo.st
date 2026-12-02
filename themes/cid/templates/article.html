@@ -16,9 +16,27 @@
             {% if article.category == "unknown" %}
                 This bird is yet to be identified. <a href="{{BIRD_SUGGESTION_URL}}&title=Suggestion%20for%20{{article.title}}">Offer a suggestion</a>. 
             {% else %}
-            This is a <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>.
-            {%endif%}
+
+                {% if article.confidence == "low" %}
+                    This bird possibly a <i>{{ article.category }}</i>, or "{{title}}". 
+                    <a href="{{BIRD_SUGGESTION_URL}}&title=Suggestion%20for%20{{article.title}}">Offer a better suggestion</a>. 
+                {% else %}
+                    This is a <i>{{ article.category }}</i>, or "{{title}}".
+                {% endif %}
+
+                <p>{{data["description"]}}</p>
+                
+                <p>Learn more: 
+                    {% if data.wiki_slug %}<a href="https://en.wikipedia.org/wiki/{{ data.wiki_slug }}">Wikipedia</a>, {% endif %}
+                    {% if data.ebird %}<a href="https://ebird.org/species/{{ data.ebird }}">eBird page</a>{% endif %}.
+                </p>
+            
+            {% endif %}
+            
             {{ article.content }}
+
+            {% endif %}{% endfor %}
+
         </article>
 
         {% include "disqus.html" %}
