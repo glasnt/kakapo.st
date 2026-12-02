@@ -18,10 +18,8 @@
             {% set data = CATEGORY_META[cat] %} 
             {% set title = data.wiki_slug | replace('_', ' ') | title %}
 
-
             {% if article.category == "unknown" %}
                 This bird is yet to be identified. <a href="{{BIRD_SUGGESTION_URL}}&title=Suggestion%20for%20{{article.title}}">Offer a suggestion</a>. 
-                
             {% else %}
 
                 {% if article.confidence == "low" %}
@@ -32,14 +30,14 @@
                 {% endif %}
 
                 <p>{{data["description"]}}</p>
-                
+
                 <p>Learn more: 
                     {% if data.wiki_slug %}<a href="https://en.wikipedia.org/wiki/{{ data.wiki_slug }}">Wikipedia</a>, {% endif %}
                     {% if data.ebird %}<a href="https://ebird.org/species/{{ data.ebird }}">eBird page</a>{% endif %}.
                 </p>
             
             {% endif %}
-            
+
             {{ article.content }}
 
             {% endif %}{% endfor %}
