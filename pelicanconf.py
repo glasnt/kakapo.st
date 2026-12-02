@@ -20,6 +20,22 @@ DEFAULT_PAGINATION = False
 # Uncomment following line if you want document-relative URLs when developing
 # RELATIVE_URLS = True
 
+def sort_by_count(items, reverse=True):
+    # Sort by number of items, reverse
+    return sorted(items, key=lambda x: len(x[1]), reverse=reverse)
+
+def sort_categories_last(categories, last_cat="unknown"):
+    # Sorts alphabetically, but forces `last_cat` to the end using a tuple key
+    return sorted(
+        categories,
+        key=lambda item: (item[0].name.lower() == last_cat.lower(), item[0].name.lower())
+    )
+
+JINJA_FILTERS = {
+    'sort_by_count': sort_by_count,
+    "sort_categories_last": sort_categories_last,
+}
+
 CATEGORY_META = {
     "Aratinga solstitialis": { 
         "wiki_slug": "Sun_conure",

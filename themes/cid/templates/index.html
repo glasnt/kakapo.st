@@ -6,7 +6,7 @@
         <div class="post-list">
 
 
-            {% for (category, articles) in categories %}
+            {% for (category, articles) in categories | sort_by_count | sort_categories_last %}
 
             <article class="post-list">
                 {% for article in articles %}
