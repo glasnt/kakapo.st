@@ -13,8 +13,15 @@
 
         <article>
             <img class="bird" src="{{ article.image }}" />
+
+            {% for cat in CATEGORY_META %}{% if cat == article.category %}
+            {% set data = CATEGORY_META[cat] %} 
+            {% set title = data.wiki_slug | replace('_', ' ') | title %}
+
+
             {% if article.category == "unknown" %}
                 This bird is yet to be identified. <a href="{{BIRD_SUGGESTION_URL}}&title=Suggestion%20for%20{{article.title}}">Offer a suggestion</a>. 
+                
             {% else %}
 
                 {% if article.confidence == "low" %}
