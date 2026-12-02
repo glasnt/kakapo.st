@@ -42,6 +42,10 @@ CATEGORY_META = {
         "ebird": "recpar",
         "wiki_slug": "Red-crowned_amazon",
     },
+    "Conuropsis carolinensis": {
+        "ebird": "carpar",
+        "wiki_slug": "Carolina_parakeet",
+    },
     "unknown": {
         "description": "Unknown / Yet to be identified",
         "wiki_slug": "Jizz_(birding)",
